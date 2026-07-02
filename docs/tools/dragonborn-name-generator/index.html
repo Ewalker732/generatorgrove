@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dragonborn Name Generator (D&D) — Free Online Tool | GeneratorGrove</title>
+<meta name="description" content="Authentic Dragonborn first names and clan names for D&D 5e characters.">
+<link rel="canonical" href="https://generatorgrove.com/tools/dragonborn-name-generator/">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are these official D&D names?", "acceptedAnswer": {"@type": "Answer", "text": "The personal names include examples in the style of the Player's Handbook lists plus original names built from the same sounds. Clan names are procedurally generated in the traditional style."}}, {"@type": "Question", "name": "Can I use these names in my campaign or published adventure?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 generated names are yours to use freely in home games and original works."}}, {"@type": "Question", "name": "Does it work for other dragon-folk races?", "acceptedAnswer": {"@type": "Answer", "text": "The style suits any draconic character \u2014 half-dragons, kobold heroes, or dragon-blooded sorcerers."}}, {"@type": "Question", "name": "Why are clan names so long?", "acceptedAnswer": {"@type": "Answer", "text": "Lore-wise, Dragonborn clan names are ancient and carried with pride; length signals lineage. The generator reflects that convention."}}]}</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="../../index.html">Generator<span>Grove</span></a>
+<nav><a href="../../index.html">All tools</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Dragonborn Name Generator</h1>
+<p class="lede">Roll up an authentic Dragonborn name for your next D&D character. Pick a gender, generate a batch, and each name comes paired with a traditional multi-syllable clan name — just like the Player's Handbook examples.</p>
+<div class="tool">
+
+          <div class="row">
+            <label>Gender
+              <select id="gender">
+                <option value="any">Any</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </label>
+            <label>How many
+              <input type="number" id="qty" value="6" min="1" max="50">
+            </label>
+          </div>
+          <button class="go" id="go">Generate names</button>
+        
+<div class="results" id="results">
+<ul></ul>
+<button class="copyall" id="copyall" onclick="copyAll()">Copy all</button>
+<p class="hint">Click any result to copy it.</p>
+</div>
+</div>
+<div class="ad-slot">ad slot</div>
+<article>
+
+<h2>How Dragonborn names work</h2>
+<p>In Dungeons &amp; Dragons lore, a Dragonborn's clan comes before self. A Dragonborn introduces themselves with a personal name granted at hatching, but it is the clan name — often long, ancient, and difficult for other races to pronounce — that carries their honor. Childhood nicknames are common among clutchmates, but formal occasions always call for the full clan name.</p>
+<h2>What this generator produces</h2>
+<p>This tool combines personal names drawn from the same phonetic patterns as the official Player's Handbook examples (hard consonants, breathy h's, and draconic r's) with procedurally assembled clan names in the traditional polysyllabic style — names like <em>Kepeshkmolikroth</em> or <em>Shestendeliathmuul</em>. Every click produces fresh combinations, so you can generate until one feels right for your character.</p>
+<h2>Tips for choosing a Dragonborn name</h2>
+<ul>
+<li><strong>Say it out loud.</strong> Dragonborn names are meant to sound harsh and resonant at the table.</li>
+<li><strong>Shorten for the table.</strong> Many players use the full name in introductions and a one-syllable nickname in play.</li>
+<li><strong>Tie the clan to your backstory.</strong> Was your clan honored, exiled, or destroyed? The name is a hook your DM can use.</li>
+</ul>
+
+</article>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>Are these official D&D names?</summary><p>The personal names include examples in the style of the Player's Handbook lists plus original names built from the same sounds. Clan names are procedurally generated in the traditional style.</p></details><details><summary>Can I use these names in my campaign or published adventure?</summary><p>Yes — generated names are yours to use freely in home games and original works.</p></details><details><summary>Does it work for other dragon-folk races?</summary><p>The style suits any draconic character — half-dragons, kobold heroes, or dragon-blooded sorcerers.</p></details><details><summary>Why are clan names so long?</summary><p>Lore-wise, Dragonborn clan names are ancient and carried with pride; length signals lineage. The generator reflects that convention.</p></details></section>
+<div class="ad-slot">ad slot</div>
+<script>
+function showResults(items){
+  var box=document.getElementById('results');
+  var ul=box.querySelector('ul');
+  ul.innerHTML='';
+  items.forEach(function(t){
+    var li=document.createElement('li');
+    li.textContent=t;
+    li.title='Click to copy';
+    li.onclick=function(){navigator.clipboard.writeText(t);li.style.borderColor='#22c55e';setTimeout(function(){li.style.borderColor='';},600);};
+    ul.appendChild(li);
+  });
+  box.classList.add('show');
+  window._last=items;
+}
+function copyAll(){
+  if(window._last){navigator.clipboard.writeText(window._last.join('\n'));
+    var b=document.getElementById('copyall');b.textContent='Copied!';setTimeout(function(){b.textContent='Copy all';},900);}
+}
+
+var M=["Arjhan","Balasar","Bharash","Donaar","Ghesh","Heskan","Kriv","Medrash","Mehen","Nadarr","Pandjed","Patrin","Rhogar","Shamash","Shedinn","Tarhun","Torinn","Kaladra","Vorgash","Drakmor"];
+var F=["Akra","Biri","Daar","Farideh","Harann","Havilar","Jheri","Kava","Korinn","Mishann","Nala","Perra","Raiann","Sora","Surina","Thava","Uadjit","Vezera","Zykara","Myrrith"];
+var CS=["Clethtinthia","Daardendria","Delmirev","Drachedandion","Fenkenkabradon","Kepeshkmolik","Kerrhylon","Kimbatuul","Linxakasendalor","Myastan","Nemmonis","Norixius","Ophinshtalajiir","Prexijandilin","Shestendeliath","Turnuroth","Verthisathurgiesh","Yarjerit"];
+var CE=["llor","rax","thas","don","muul","rrhy","xius","jiir","liath","roth","giesh","rit","ndalor","stan","nis"];
+function rd(a){return a[Math.floor(Math.random()*a.length)];}
+document.getElementById('go').onclick=function(){
+  var g=document.getElementById('gender').value;
+  var q=Math.min(50,Math.max(1,parseInt(document.getElementById('qty').value)||6));
+  var out=[];
+  for(var i=0;i<q;i++){
+    var pool=g==='male'?M:g==='female'?F:(Math.random()<0.5?M:F);
+    out.push(rd(pool)+' '+rd(CS)+rd(CE));
+  }
+  showResults(out);
+};
+</script>
+
+</div></main>
+<footer><div class="wrap">
+<div>© 2026 GeneratorGrove. All tools run in your browser — we never see your data.</div>
+<div><a href="../../about.html">About</a><a href="../../privacy.html">Privacy</a><a href="../../terms.html">Terms</a><a href="../../contact.html">Contact</a></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strong Random Password Generator — Free Online Tool | GeneratorGrove</title>
+<meta name="description" content="Create strong, random passwords locally in your browser. Nothing is transmitted.">
+<link rel="canonical" href="https://generatorgrove.com/tools/random-password-generator/">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to generate passwords on a website?", "acceptedAnswer": {"@type": "Answer", "text": "This tool runs entirely in your browser using the Web Crypto API. No password ever leaves your device \u2014 you can verify this by loading the page and disconnecting from the internet before generating."}}, {"@type": "Question", "name": "How long should my password be?", "acceptedAnswer": {"@type": "Answer", "text": "16 characters with mixed types is a strong baseline. Use 20+ for high-value accounts like email, which can reset everything else."}}, {"@type": "Question", "name": "Are these passwords truly random?", "acceptedAnswer": {"@type": "Answer", "text": "They use crypto.getRandomValues(), a cryptographically secure random number generator \u2014 not the weaker Math.random()."}}, {"@type": "Question", "name": "Do you store generated passwords?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no server component, no analytics on keystrokes, and no storage. Refreshing the page erases everything."}}]}</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="../../index.html">Generator<span>Grove</span></a>
+<nav><a href="../../index.html">All tools</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Strong Password Generator</h1>
+<p class="lede">Generate strong random passwords instantly. Choose the length and character types, and copy the result with one click. Passwords are created locally in your browser using the cryptographically secure Web Crypto API — nothing is ever sent over the network.</p>
+<div class="tool">
+
+          <div class="row">
+            <label>Length
+              <input type="number" id="len" value="16" min="6" max="128">
+            </label>
+            <label>How many
+              <input type="number" id="qty" value="3" min="1" max="50">
+            </label>
+          </div>
+          <div class="row checks">
+            <label><input type="checkbox" id="lower" checked> a-z</label>
+            <label><input type="checkbox" id="upper" checked> A-Z</label>
+            <label><input type="checkbox" id="digits" checked> 0-9</label>
+            <label><input type="checkbox" id="symbols" checked> !@#$%</label>
+          </div>
+          <button class="go" id="go">Generate passwords</button>
+        
+<div class="results" id="results">
+<ul></ul>
+<button class="copyall" id="copyall" onclick="copyAll()">Copy all</button>
+<p class="hint">Click any result to copy it.</p>
+</div>
+</div>
+<div class="ad-slot">ad slot</div>
+<article>
+
+<h2>What makes a password strong?</h2>
+<p>Two things: length and randomness. A 16-character password drawn from all four character classes has more possible combinations than the number of seconds since the universe began — no attacker is brute-forcing that. What breaks passwords in practice is predictability (real words, dates, keyboard patterns) and reuse across sites. A random generator fixes the first problem; a password manager fixes the second.</p>
+<h2>Why this generator is safe to use</h2>
+<p>Every password is generated on your own device using <code>crypto.getRandomValues()</code>, the same cryptographically secure random source your browser uses for TLS. The page makes no network requests with your password, keeps no history, and stores nothing. When you close the tab, the passwords exist only where you pasted them.</p>
+<h2>Recommendations</h2>
+<ul>
+<li><strong>Use 16+ characters</strong> for anything that matters; 20+ for email and banking.</li>
+<li><strong>Never reuse</strong> a password across two sites — one breach then unlocks both.</li>
+<li><strong>Use a password manager</strong> so you only ever memorize one strong master password.</li>
+<li><strong>Turn on two-factor authentication</strong> wherever it's offered.</li>
+</ul>
+
+</article>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>Is it safe to generate passwords on a website?</summary><p>This tool runs entirely in your browser using the Web Crypto API. No password ever leaves your device — you can verify this by loading the page and disconnecting from the internet before generating.</p></details><details><summary>How long should my password be?</summary><p>16 characters with mixed types is a strong baseline. Use 20+ for high-value accounts like email, which can reset everything else.</p></details><details><summary>Are these passwords truly random?</summary><p>They use crypto.getRandomValues(), a cryptographically secure random number generator — not the weaker Math.random().</p></details><details><summary>Do you store generated passwords?</summary><p>No. There is no server component, no analytics on keystrokes, and no storage. Refreshing the page erases everything.</p></details></section>
+<div class="ad-slot">ad slot</div>
+<script>
+function showResults(items){
+  var box=document.getElementById('results');
+  var ul=box.querySelector('ul');
+  ul.innerHTML='';
+  items.forEach(function(t){
+    var li=document.createElement('li');
+    li.textContent=t;
+    li.title='Click to copy';
+    li.onclick=function(){navigator.clipboard.writeText(t);li.style.borderColor='#22c55e';setTimeout(function(){li.style.borderColor='';},600);};
+    ul.appendChild(li);
+  });
+  box.classList.add('show');
+  window._last=items;
+}
+function copyAll(){
+  if(window._last){navigator.clipboard.writeText(window._last.join('\n'));
+    var b=document.getElementById('copyall');b.textContent='Copied!';setTimeout(function(){b.textContent='Copy all';},900);}
+}
+
+function secureInt(max){
+  var u=new Uint32Array(1),lim=Math.floor(4294967296/max)*max;
+  do{crypto.getRandomValues(u);}while(u[0]>=lim);
+  return u[0]%max;
+}
+document.getElementById('go').onclick=function(){
+  var sets=[];
+  if(document.getElementById('lower').checked)sets.push('abcdefghijklmnopqrstuvwxyz');
+  if(document.getElementById('upper').checked)sets.push('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+  if(document.getElementById('digits').checked)sets.push('0123456789');
+  if(document.getElementById('symbols').checked)sets.push('!@#$%^&*()-_=+[]{};:,.?');
+  if(!sets.length){showResults(['Select at least one character type.']);return;}
+  var all=sets.join('');
+  var len=Math.min(128,Math.max(6,parseInt(document.getElementById('len').value)||16));
+  var q=Math.min(50,Math.max(1,parseInt(document.getElementById('qty').value)||3));
+  var out=[];
+  for(var i=0;i<q;i++){
+    var chars=sets.map(function(s){return s[secureInt(s.length)];});
+    while(chars.length<len)chars.push(all[secureInt(all.length)]);
+    for(var j=chars.length-1;j>0;j--){var k=secureInt(j+1),t=chars[j];chars[j]=chars[k];chars[k]=t;}
+    out.push(chars.join(''));
+  }
+  showResults(out);
+};
+</script>
+
+</div></main>
+<footer><div class="wrap">
+<div>© 2026 GeneratorGrove. All tools run in your browser — we never see your data.</div>
+<div><a href="../../about.html">About</a><a href="../../privacy.html">Privacy</a><a href="../../terms.html">Terms</a><a href="../../contact.html">Contact</a></div>
+</div></footer>
+</body>
+</html>

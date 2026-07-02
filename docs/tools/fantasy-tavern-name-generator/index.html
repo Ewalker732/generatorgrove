@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fantasy Tavern Name Generator — Free Online Tool | GeneratorGrove</title>
+<meta name="description" content="Instant tavern and inn names for D&D campaigns, fantasy novels, and games.">
+<link rel="canonical" href="https://generatorgrove.com/tools/fantasy-tavern-name-generator/">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use these names in published work?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 generated combinations are yours to use in campaigns, novels, and games."}}, {"@type": "Question", "name": "Why do fantasy taverns all start with 'The'?", "acceptedAnswer": {"@type": "Answer", "text": "It's a genre convention rooted in real medieval English inn names like The George or The White Hart \u2014 signboards for a mostly illiterate public used simple pictures, hence 'The [Picture]'."}}, {"@type": "Question", "name": "Will I get duplicates?", "acceptedAnswer": {"@type": "Answer", "text": "Not within one batch \u2014 the generator skips repeats until your requested count is filled."}}, {"@type": "Question", "name": "Can you add name styles?", "acceptedAnswer": {"@type": "Answer", "text": "The generator is updated over time; the classic style covers the vast majority of table needs."}}]}</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="../../index.html">Generator<span>Grove</span></a>
+<nav><a href="../../index.html">All tools</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Tavern Name Generator</h1>
+<p class="lede">Need a tavern for tonight's session? Generate classic fantasy inn names — from cozy village alehouses to dockside dives — complete with the timeless 'The [Adjective] [Noun]' style that makes players feel at home immediately.</p>
+<div class="tool">
+
+          <div class="row">
+            <label>How many
+              <input type="number" id="qty" value="8" min="1" max="50">
+            </label>
+          </div>
+          <button class="go" id="go">Generate tavern names</button>
+        
+<div class="results" id="results">
+<ul></ul>
+<button class="copyall" id="copyall" onclick="copyAll()">Copy all</button>
+<p class="hint">Click any result to copy it.</p>
+</div>
+</div>
+<div class="ad-slot">ad slot</div>
+<article>
+
+<h2>Every adventure starts in a tavern</h2>
+<p>It's the oldest opening in tabletop gaming for a reason: the tavern is where strangers meet, rumors circulate, and quests begin. But when players ask "what's this place called?", a flat "uh… the tavern" breaks the spell. A good name — The Prancing Pony, The Drunken Kraken — instantly gives the room character, and gives you improvisation hooks: who drinks at a place called The Broken Anchor?</p>
+<h2>How to use the names</h2>
+<ul>
+<li><strong>Prep a district:</strong> generate ten names and drop them on your city map — each one is a location players might wander into.</li>
+<li><strong>Improvise on the spot:</strong> keep this page open behind your DM screen for instant answers.</li>
+<li><strong>Worldbuild from the name:</strong> The Gilded Stag suggests wealthy patrons; The Rusty Flagon suggests watered ale and dice games in the corner.</li>
+<li><strong>Novels and games:</strong> the names are generated fresh and free to use in your own writing and projects.</li>
+</ul>
+
+</article>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>Can I use these names in published work?</summary><p>Yes — generated combinations are yours to use in campaigns, novels, and games.</p></details><details><summary>Why do fantasy taverns all start with 'The'?</summary><p>It's a genre convention rooted in real medieval English inn names like The George or The White Hart — signboards for a mostly illiterate public used simple pictures, hence 'The [Picture]'.</p></details><details><summary>Will I get duplicates?</summary><p>Not within one batch — the generator skips repeats until your requested count is filled.</p></details><details><summary>Can you add name styles?</summary><p>The generator is updated over time; the classic style covers the vast majority of table needs.</p></details></section>
+<div class="ad-slot">ad slot</div>
+<script>
+function showResults(items){
+  var box=document.getElementById('results');
+  var ul=box.querySelector('ul');
+  ul.innerHTML='';
+  items.forEach(function(t){
+    var li=document.createElement('li');
+    li.textContent=t;
+    li.title='Click to copy';
+    li.onclick=function(){navigator.clipboard.writeText(t);li.style.borderColor='#22c55e';setTimeout(function(){li.style.borderColor='';},600);};
+    ul.appendChild(li);
+  });
+  box.classList.add('show');
+  window._last=items;
+}
+function copyAll(){
+  if(window._last){navigator.clipboard.writeText(window._last.join('\n'));
+    var b=document.getElementById('copyall');b.textContent='Copied!';setTimeout(function(){b.textContent='Copy all';},900);}
+}
+
+var ADJ=["Prancing","Drunken","Golden","Rusty","Laughing","Sleeping","Wandering","Salty","Gilded","Broken","Crooked","Merry","Silver","Howling","Thirsty","Blushing","Grumpy","Velvet","Smoking","Dancing","Weary","Copper","Crimson","Whistling","Bearded"];
+var NOUN=["Pony","Dragon","Goblet","Anchor","Griffin","Barrel","Minstrel","Boar","Stag","Lantern","Kraken","Maiden","Hammer","Rooster","Wyvern","Flagon","Badger","Crow","Unicorn","Cauldron","Axe","Mermaid","Toad","Gargoyle","Hearth"];
+var SUFFIX=["","",""," Inn"," Tavern"," Alehouse"," & Flagon"," Rest"];
+function rd(a){return a[Math.floor(Math.random()*a.length)];}
+document.getElementById('go').onclick=function(){
+  var q=Math.min(50,Math.max(1,parseInt(document.getElementById('qty').value)||8));
+  var out=[],seen={};
+  while(out.length<q){
+    var n='The '+rd(ADJ)+' '+rd(NOUN)+rd(SUFFIX);
+    if(!seen[n]){seen[n]=1;out.push(n);}
+  }
+  showResults(out);
+};
+</script>
+
+</div></main>
+<footer><div class="wrap">
+<div>© 2026 GeneratorGrove. All tools run in your browser — we never see your data.</div>
+<div><a href="../../about.html">About</a><a href="../../privacy.html">Privacy</a><a href="../../terms.html">Terms</a><a href="../../contact.html">Contact</a></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Random Phone Number Generator — Free Online Tool | GeneratorGrove</title>
+<meta name="description" content="Generate random US phone numbers for testing, writing, and mock data.">
+<link rel="canonical" href="https://generatorgrove.com/tools/random-phone-number-generator/">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are these real phone numbers?", "acceptedAnswer": {"@type": "Answer", "text": "No. Numbers are generated randomly. The default 555-01XX format is officially reserved for fictional use in the US, so those numbers can never belong to a real subscriber."}}, {"@type": "Question", "name": "Can I use these numbers to sign up for services?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 they won't receive calls or SMS. They are for testing, fiction, and mock data only."}}, {"@type": "Question", "name": "Is there a limit?", "acceptedAnswer": {"@type": "Answer", "text": "You can generate up to 500 numbers per click, and click as many times as you like. It's free."}}, {"@type": "Question", "name": "Do you store the numbers I generate?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser. Nothing is sent to or stored on our servers."}}]}</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="../../index.html">Generator<span>Grove</span></a>
+<nav><a href="../../index.html">All tools</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Random Phone Number Generator</h1>
+<p class="lede">Generate random phone numbers instantly. Choose a format, pick how many you need, and copy them with one click. By default the tool uses the 555-01XX range that is reserved for fiction and testing, so the numbers never belong to a real person.</p>
+<div class="tool">
+
+          <div class="row">
+            <label>Format
+              <select id="fmt">
+                <option value="us555">US fictional (555-01XX) — safe for publishing</option>
+                <option value="us">US style (XXX) XXX-XXXX</option>
+                <option value="uk">UK style +44 7XXX XXXXXX</option>
+                <option value="intl">International +1 XXXXXXXXXX</option>
+              </select>
+            </label>
+            <label>How many
+              <input type="number" id="qty" value="5" min="1" max="500">
+            </label>
+          </div>
+          <button class="go" id="go">Generate numbers</button>
+        
+<div class="results" id="results">
+<ul></ul>
+<button class="copyall" id="copyall" onclick="copyAll()">Copy all</button>
+<p class="hint">Click any result to copy it.</p>
+</div>
+</div>
+<div class="ad-slot">ad slot</div>
+<article>
+
+<h2>What is this tool for?</h2>
+<p>Developers, QA testers, novelists, screenwriters, and teachers all need phone numbers that look real but aren't. Typing a made-up number by hand is slow, and accidentally using a real person's number in a published story or a demo database can cause genuine harm. This generator solves that in one click.</p>
+<h2>Why the 555 range is the safe default</h2>
+<p>In the North American Numbering Plan, the numbers 555-0100 through 555-0199 are officially reserved for fictional use — that's why movies and TV shows use them. Our default format draws only from that range, so anything you generate can be printed, filmed, or shipped in test data without ever ringing a stranger's phone. The other formats produce realistic-looking numbers for layout and validation testing, but they are randomly generated and not checked against real subscriber databases.</p>
+<h2>Common uses</h2>
+<ul>
+<li><strong>Software testing:</strong> fill signup forms, CRM records, and databases with valid-format numbers.</li>
+<li><strong>Fiction and screenwriting:</strong> give characters phone numbers that can safely appear on screen or in print.</li>
+<li><strong>Design mockups:</strong> populate UI prototypes with realistic contact data.</li>
+<li><strong>Privacy:</strong> use a placeholder where a real number isn't required.</li>
+</ul>
+
+</article>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>Are these real phone numbers?</summary><p>No. Numbers are generated randomly. The default 555-01XX format is officially reserved for fictional use in the US, so those numbers can never belong to a real subscriber.</p></details><details><summary>Can I use these numbers to sign up for services?</summary><p>No — they won't receive calls or SMS. They are for testing, fiction, and mock data only.</p></details><details><summary>Is there a limit?</summary><p>You can generate up to 500 numbers per click, and click as many times as you like. It's free.</p></details><details><summary>Do you store the numbers I generate?</summary><p>No. Everything runs in your browser. Nothing is sent to or stored on our servers.</p></details></section>
+<div class="ad-slot">ad slot</div>
+<script>
+function showResults(items){
+  var box=document.getElementById('results');
+  var ul=box.querySelector('ul');
+  ul.innerHTML='';
+  items.forEach(function(t){
+    var li=document.createElement('li');
+    li.textContent=t;
+    li.title='Click to copy';
+    li.onclick=function(){navigator.clipboard.writeText(t);li.style.borderColor='#22c55e';setTimeout(function(){li.style.borderColor='';},600);};
+    ul.appendChild(li);
+  });
+  box.classList.add('show');
+  window._last=items;
+}
+function copyAll(){
+  if(window._last){navigator.clipboard.writeText(window._last.join('\n'));
+    var b=document.getElementById('copyall');b.textContent='Copied!';setTimeout(function(){b.textContent='Copy all';},900);}
+}
+
+function rd(n){return Math.floor(Math.random()*n);}
+function pad(n,l){return String(n).padStart(l,'0');}
+function one(f){
+  if(f==='us555'){return '('+(200+rd(700))+') 555-01'+pad(rd(100),2);}
+  if(f==='us'){return '('+(200+rd(700))+') '+(200+rd(700))+'-'+pad(rd(10000),4);}
+  if(f==='uk'){return '+44 7'+pad(rd(1000),3)+' '+pad(rd(1000000),6);}
+  return '+1 '+(200+rd(700))+pad(rd(10000000),7);
+}
+document.getElementById('go').onclick=function(){
+  var q=Math.min(500,Math.max(1,parseInt(document.getElementById('qty').value)||5));
+  var f=document.getElementById('fmt').value,out=[];
+  for(var i=0;i<q;i++)out.push(one(f));
+  showResults(out);
+};
+</script>
+
+</div></main>
+<footer><div class="wrap">
+<div>© 2026 GeneratorGrove. All tools run in your browser — we never see your data.</div>
+<div><a href="../../about.html">About</a><a href="../../privacy.html">Privacy</a><a href="../../terms.html">Terms</a><a href="../../contact.html">Contact</a></div>
+</div></footer>
+</body>
+</html>

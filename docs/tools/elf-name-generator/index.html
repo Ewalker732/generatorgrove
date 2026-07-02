@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elf Name Generator — Free Online Tool | GeneratorGrove</title>
+<meta name="description" content="Melodic elven names for D&D, fantasy fiction, and online characters.">
+<link rel="canonical" href="https://generatorgrove.com/tools/elf-name-generator/">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are these names from Tolkien or D&D books?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 they are original combinations built from the phonetic patterns the genre shares, so they sound right without copying any published character."}}, {"@type": "Question", "name": "Can I use a generated name in my novel or game?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, generated names are free to use in personal and commercial projects."}}, {"@type": "Question", "name": "Do the names have meanings?", "acceptedAnswer": {"@type": "Answer", "text": "The family names are transparent English compounds (Moonwhisper, Frostbow) you can assign meaning to in your own lore."}}, {"@type": "Question", "name": "What if I want a darker, drow-style name?", "acceptedAnswer": {"@type": "Answer", "text": "Generate a batch and favor the harder-sounding results, or pair a first name with Shadow- or Night- family names."}}]}</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="../../index.html">Generator<span>Grove</span></a>
+<nav><a href="../../index.html">All tools</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Elf Name Generator</h1>
+<p class="lede">Generate flowing, melodic elven names in the classic high-fantasy style. Choose a gender, generate a batch, and each name comes with an evocative elven family name like Moonwhisper or Dawnstrider.</p>
+<div class="tool">
+
+          <div class="row">
+            <label>Gender
+              <select id="gender">
+                <option value="any">Any</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </label>
+            <label>How many
+              <input type="number" id="qty" value="6" min="1" max="50">
+            </label>
+          </div>
+          <button class="go" id="go">Generate names</button>
+        
+<div class="results" id="results">
+<ul></ul>
+<button class="copyall" id="copyall" onclick="copyAll()">Copy all</button>
+<p class="hint">Click any result to copy it.</p>
+</div>
+</div>
+<div class="ad-slot">ad slot</div>
+<article>
+
+<h2>The sound of elven names</h2>
+<p>Elven names across fantasy fiction share a musical fingerprint: liquid consonants (l, r, n), long vowels, and soft endings — Legolas, Elrond, Galadriel. This generator builds first names from those same phonetic ingredients, then pairs them with the nature-inspired family names common in tabletop lore: Moonwhisper, Silverbrook, Dawnstrider. The result reads as authentically elven at any gaming table.</p>
+<h2>Choosing the right name</h2>
+<ul>
+<li><strong>Match the subrace:</strong> flowing three-syllable names suit high elves; shorter, sharper picks fit wood elves and rangers.</li>
+<li><strong>Let the family name carry meaning:</strong> a Nightshade hints at a darker lineage than a Sunpetal — pick one that supports your backstory.</li>
+<li><strong>Generate in batches:</strong> the fastest way to find "the one" is to roll six at a time and trust your gut reaction.</li>
+</ul>
+<h2>Beyond D&D</h2>
+<p>Writers use elven names for fantasy novels and short stories; gamers use them for MMO characters, and worldbuilders for entire elven family trees. Everything generated here is free to use in your own projects, personal or published.</p>
+
+</article>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>Are these names from Tolkien or D&D books?</summary><p>No — they are original combinations built from the phonetic patterns the genre shares, so they sound right without copying any published character.</p></details><details><summary>Can I use a generated name in my novel or game?</summary><p>Yes, generated names are free to use in personal and commercial projects.</p></details><details><summary>Do the names have meanings?</summary><p>The family names are transparent English compounds (Moonwhisper, Frostbow) you can assign meaning to in your own lore.</p></details><details><summary>What if I want a darker, drow-style name?</summary><p>Generate a batch and favor the harder-sounding results, or pair a first name with Shadow- or Night- family names.</p></details></section>
+<div class="ad-slot">ad slot</div>
+<script>
+function showResults(items){
+  var box=document.getElementById('results');
+  var ul=box.querySelector('ul');
+  ul.innerHTML='';
+  items.forEach(function(t){
+    var li=document.createElement('li');
+    li.textContent=t;
+    li.title='Click to copy';
+    li.onclick=function(){navigator.clipboard.writeText(t);li.style.borderColor='#22c55e';setTimeout(function(){li.style.borderColor='';},600);};
+    ul.appendChild(li);
+  });
+  box.classList.add('show');
+  window._last=items;
+}
+function copyAll(){
+  if(window._last){navigator.clipboard.writeText(window._last.join('\n'));
+    var b=document.getElementById('copyall');b.textContent='Copied!';setTimeout(function(){b.textContent='Copy all';},900);}
+}
+
+var MS=["Ael","Aer","Ara","Cael","Elo","Fae","Gal","Ith","Lau","Leo","Myr","Rho","Syl","Thal","Var","Eol","Ill","Kor","Fen","Adr"];
+var ME=["rian","dir","thas","ndir","dril","mir","las","nor","dan","ric","wyn","ael","ion","dor","fin"];
+var FS=["Aela","Ary","Cael","Elae","Fael","Gwen","Ila","Lia","Mya","Nae","Sae","Syl","Thia","Vala","Yes","Ael","Ele","Ina","Lor","Sha"];
+var FE=["ndra","riel","lia","nna","stra","thia","wen","nara","viel","lyn","sia","rae","mira","elle","nia"];
+var FAM1=["Moon","Star","Dawn","Silver","Wind","Leaf","Night","Sun","Mist","Frost","Amber","Ever","Shadow","Bright","Gold","River","Storm","Dream"];
+var FAM2=["whisper","song","strider","leaf","brook","shade","weaver","petal","gaze","light","wood","wind","runner","blossom","bow","crest","fall","spell"];
+function rd(a){return a[Math.floor(Math.random()*a.length)];}
+document.getElementById('go').onclick=function(){
+  var g=document.getElementById('gender').value;
+  var q=Math.min(50,Math.max(1,parseInt(document.getElementById('qty').value)||6));
+  var out=[];
+  for(var i=0;i<q;i++){
+    var male=g==='male'||(g==='any'&&Math.random()<0.5);
+    var first=male?rd(MS)+rd(ME):rd(FS)+rd(FE);
+    out.push(first+' '+rd(FAM1)+rd(FAM2));
+  }
+  showResults(out);
+};
+</script>
+
+</div></main>
+<footer><div class="wrap">
+<div>© 2026 GeneratorGrove. All tools run in your browser — we never see your data.</div>
+<div><a href="../../about.html">About</a><a href="../../privacy.html">Privacy</a><a href="../../terms.html">Terms</a><a href="../../contact.html">Contact</a></div>
+</div></footer>
+</body>
+</html>

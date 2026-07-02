@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Random Number Generator — Free Online Tool | GeneratorGrove</title>
+<meta name="description" content="Pick random numbers in any range — with duplicates or without, sorted or shuffled.">
+<link rel="canonical" href="https://generatorgrove.com/tools/random-number-generator/">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this generator fair?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 every number in your range has an equal chance on every draw. In no-repeats mode, remaining numbers stay equally likely."}}, {"@type": "Question", "name": "Can I generate negative numbers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Set the minimum to any negative value, e.g. -50 to 50."}}, {"@type": "Question", "name": "How do I run a giveaway with it?", "acceptedAnswer": {"@type": "Answer", "text": "Number your entrants 1 to N, set min=1 and max=N, enable no-repeats, and generate as many winners as you have prizes."}}, {"@type": "Question", "name": "Can other people see my results?", "acceptedAnswer": {"@type": "Answer", "text": "No. Generation happens in your browser and results are never uploaded."}}]}</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="../../index.html">Generator<span>Grove</span></a>
+<nav><a href="../../index.html">All tools</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Random Number Generator</h1>
+<p class="lede">Pick random numbers from any range. Set a minimum and maximum, choose how many you need, and decide whether repeats are allowed — perfect for raffles, giveaways, sampling, classroom picks, and games.</p>
+<div class="tool">
+
+          <div class="row">
+            <label>Min <input type="number" id="min" value="1"></label>
+            <label>Max <input type="number" id="max" value="100"></label>
+            <label>How many <input type="number" id="qty" value="1" min="1" max="1000"></label>
+          </div>
+          <div class="row checks">
+            <label><input type="checkbox" id="unique"> No repeats</label>
+            <label><input type="checkbox" id="sort"> Sort results</label>
+          </div>
+          <button class="go" id="go">Generate</button>
+        
+<div class="results" id="results">
+<ul></ul>
+<button class="copyall" id="copyall" onclick="copyAll()">Copy all</button>
+<p class="hint">Click any result to copy it.</p>
+</div>
+</div>
+<div class="ad-slot">ad slot</div>
+<article>
+
+<h2>A fair way to pick numbers</h2>
+<p>Whether you're drawing a raffle winner, assigning teams, sampling survey respondents, or settling who goes first, humans are famously bad at picking "random" numbers — we avoid repeats, favor 7, and cluster in the middle of ranges. A generator removes the bias and gives everyone the same odds.</p>
+<h2>Features</h2>
+<ul>
+<li><strong>Any range:</strong> negative numbers, big numbers, whatever you need.</li>
+<li><strong>No-repeats mode:</strong> ideal for raffles and prize draws where each number can win once.</li>
+<li><strong>Bulk generation:</strong> up to 1,000 numbers at a time, sorted or in draw order.</li>
+<li><strong>One-click copy:</strong> paste results straight into a spreadsheet or chat.</li>
+</ul>
+<h2>Common uses</h2>
+<p>Giveaway winner selection (number your entrants, generate one number with no repeats), classroom student pickers, lottery-style games, dice replacement for board games (set 1–6), random sampling for research, and quick decision making when you just need the universe to choose.</p>
+
+</article>
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>Is this generator fair?</summary><p>Yes — every number in your range has an equal chance on every draw. In no-repeats mode, remaining numbers stay equally likely.</p></details><details><summary>Can I generate negative numbers?</summary><p>Yes. Set the minimum to any negative value, e.g. -50 to 50.</p></details><details><summary>How do I run a giveaway with it?</summary><p>Number your entrants 1 to N, set min=1 and max=N, enable no-repeats, and generate as many winners as you have prizes.</p></details><details><summary>Can other people see my results?</summary><p>No. Generation happens in your browser and results are never uploaded.</p></details></section>
+<div class="ad-slot">ad slot</div>
+<script>
+function showResults(items){
+  var box=document.getElementById('results');
+  var ul=box.querySelector('ul');
+  ul.innerHTML='';
+  items.forEach(function(t){
+    var li=document.createElement('li');
+    li.textContent=t;
+    li.title='Click to copy';
+    li.onclick=function(){navigator.clipboard.writeText(t);li.style.borderColor='#22c55e';setTimeout(function(){li.style.borderColor='';},600);};
+    ul.appendChild(li);
+  });
+  box.classList.add('show');
+  window._last=items;
+}
+function copyAll(){
+  if(window._last){navigator.clipboard.writeText(window._last.join('\n'));
+    var b=document.getElementById('copyall');b.textContent='Copied!';setTimeout(function(){b.textContent='Copy all';},900);}
+}
+
+document.getElementById('go').onclick=function(){
+  var mn=parseInt(document.getElementById('min').value)||0;
+  var mx=parseInt(document.getElementById('max').value)||0;
+  if(mn>mx){var t=mn;mn=mx;mx=t;}
+  var q=Math.min(1000,Math.max(1,parseInt(document.getElementById('qty').value)||1));
+  var uniq=document.getElementById('unique').checked;
+  var range=mx-mn+1;
+  if(uniq&&q>range){showResults(['Range only has '+range+' unique numbers — lower the count or widen the range.']);return;}
+  var out=[];
+  if(uniq){
+    var pool=[];for(var i=mn;i<=mx;i++)pool.push(i);
+    for(var j=0;j<q;j++)out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+  }else{
+    for(var k=0;k<q;k++)out.push(mn+Math.floor(Math.random()*range));
+  }
+  if(document.getElementById('sort').checked)out.sort(function(a,b){return a-b;});
+  showResults(out.map(String));
+};
+</script>
+
+</div></main>
+<footer><div class="wrap">
+<div>© 2026 GeneratorGrove. All tools run in your browser — we never see your data.</div>
+<div><a href="../../about.html">About</a><a href="../../privacy.html">Privacy</a><a href="../../terms.html">Terms</a><a href="../../contact.html">Contact</a></div>
+</div></footer>
+</body>
+</html>
