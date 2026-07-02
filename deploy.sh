@@ -22,11 +22,13 @@ else
   git push -u origin main
 fi
 
-# Enable Pages from main /docs
-gh api -X POST "repos/$USER/$REPO/pages" \
-  -f 'source[branch]=main' -f 'source[path]=/docs' >/dev/null 2>&1 || \
-gh api -X PUT "repos/$USER/$REPO/pages" \
-  -f 'source[branch]=main' -f 'source[path]=/docs' >/dev/null 2>&1 || true
+# Enable Pages from main /docs (POST creates; PUT updates if it already exists)
+PAGES_JSON='{"source":{"branch":"main","path":"/docs"}}'
+if ! gh api "repos/$USER/$REPO/pages" >/dev/null 2>&1; then
+  echo "$PAGES_JSON" | gh api -X POST "repos/$USER/$REPO/pages" --input - >/dev/null
+else
+  echo "$PAGES_JSON" | gh api -X PUT "repos/$USER/$REPO/pages" --input - >/dev/null || true
+fi
 
 echo ""
 echo "Live in ~1 minute at: https://$USER.github.io/$REPO/"
